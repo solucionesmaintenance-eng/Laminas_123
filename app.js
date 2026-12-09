@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'fcsb_coach_board_v2';
+const STORAGE_KEY = 'fcsb_coach_board_v3';
 
 const PLANTILLA_DEFAULT = [
   {
@@ -23,29 +23,29 @@ const PLANTILLA_DEFAULT = [
     stats: [{ k: 'Defensa', v: 85 }, { k: 'Pase', v: 76 }, { k: 'Posición', v: 81 }]
   },
   {
-    id: 'p5', numero: 5, nombre: 'Jeison', rol: '⭐ Pivote · Cerebro', titular: true, esPortero: false,
-    x: 50, y: 54,
+    id: 'p5', numero: 5, nombre: 'Jeison', rol: '⭐ Volante Central · Cerebro', titular: true, esPortero: false,
+    x: 50, y: 50,
     desc: 'Conecta defensa y ataque. Siempre debe tener mínimo 2 opciones de pase. En defensa equilibra; en ataque distribuye.',
     rolDef: 'Presiona, equilibra', rolOf: 'Cerebro, distribuye',
     stats: [{ k: 'Pase', v: 92 }, { k: 'Visión', v: 90 }, { k: 'Defensa', v: 76 }]
   },
   {
-    id: 'p7', numero: 7, nombre: 'Carlier', rol: '💪 Lateral-Extremo Izq', titular: true, esPortero: false,
-    x: 16, y: 40,
+    id: 'p7', numero: 7, nombre: 'Carlier', rol: '💪 Volante-Extremo Izq', titular: true, esPortero: false,
+    x: 18, y: 48,
     desc: 'Jugador de ida y vuelta. Sube hasta línea de fondo y baja al área. Regla clave: nunca subir si Junior (#4) también subió.',
     rolDef: 'Baja a cubrir', rolOf: 'Sube banda, centra',
     stats: [{ k: 'Físico', v: 92 }, { k: 'Velocidad', v: 88 }, { k: 'Defensa', v: 77 }]
   },
   {
-    id: 'p4', numero: 4, nombre: 'Junior', rol: '💪 Lateral-Extremo Der', titular: true, esPortero: false,
-    x: 84, y: 40,
+    id: 'p4', numero: 4, nombre: 'Junior', rol: '💪 Volante-Extremo Der', titular: true, esPortero: false,
+    x: 82, y: 48,
     desc: 'Mismo rol que Carlier en banda derecha. Coordinación obligatoria: nunca ambos laterales arriba al mismo tiempo.',
     rolDef: 'Baja a cubrir', rolOf: 'Sube banda, centra',
     stats: [{ k: 'Físico', v: 90 }, { k: 'Velocidad', v: 88 }, { k: 'Defensa', v: 80 }]
   },
   {
     id: 'p10', numero: 10, nombre: 'Plin', rol: '⚡ Delantero · Referencia', titular: true, esPortero: false,
-    x: 50, y: 18,
+    x: 50, y: 20,
     desc: 'Punta de lanza. Presiona al portero rival en pérdida para evitar salidas limpias. Busca espacios, recibe y define.',
     rolDef: 'Presiona portero', rolOf: 'Referencia, define',
     stats: [{ k: 'Gol', v: 89 }, { k: 'Movim.', v: 86 }, { k: 'Defensa', v: 25 }]

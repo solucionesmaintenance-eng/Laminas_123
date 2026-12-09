@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coach Board · FC San Bernardo</title>
-  <link rel="icon" type="image/png" href="logo-fcsb.png" />
+  <link rel="icon" type="image/png" href="logo-fcsb.png?v=6" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#06112b" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Fondo ambiental con la foto de la cancha real -->
@@ -26,7 +27,7 @@
     <div class="header-actions">
       <button type="button" id="btn-modo-dia" class="btn-action btn-secondary" aria-pressed="false" title="Aumentar contraste para lectura bajo luz solar">☀ Día</button>
       <button type="button" id="btn-editar-nomina" class="btn-action" title="Editar jugadores, dorsales y estadísticas">✏️ Nómina</button>
-      <button type="button" id="btn-reset-campo" class="btn-action btn-secondary" title="Restaurar posiciones 1-2-1-2">↺ Reset</button>
+      <button type="button" id="btn-reset-campo" class="btn-action btn-secondary" title="Restaurar posiciones 1-2-3-1">↺ Reset</button>
     </div>
   </header>
 
@@ -41,7 +42,7 @@
     <!-- TAB 1: CAMPO -->
     <section id="tab-campo" role="tabpanel" aria-labelledby="btn-tab-campo" class="tab-panel active">
       <div class="toolbar-info">
-        <span class="sys-pill">Sistema <strong>1 · 2 · 1 · 2</strong></span>
+        <span class="sys-pill">Sistema <strong>1 · 2 · 3 · 1</strong></span>
         <span id="estado-modo" aria-live="polite">Arrastra en cancha · Toca suplente + titular para cambiar</span>
       </div>
 
@@ -183,6 +184,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
