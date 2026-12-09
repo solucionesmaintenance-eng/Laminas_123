@@ -4,7 +4,13 @@
   "description": "Pizarra táctica interactiva Fútbol 7 · Sistema 1-2-1-2",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0f172a",
-  "icons": []
+  "background_color": "#070d19",
+  "theme_color": "#06112b",
+  "icons": [
+    {
+      "src": "logo-fcsb.png",
+      "sizes": "420x420",
+      "type": "image/png"
+    }
+  ]
 }

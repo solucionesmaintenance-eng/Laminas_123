@@ -4,18 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coach Board · FC San Bernardo</title>
+  <link rel="icon" type="image/png" href="logo-fcsb.png" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#06112b" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="badge-club">⚽ FC SAN BERNARDO</span>
-      <h1>COACH BOARD · FÚTBOL 7</h1>
+      <img src="logo-fcsb.png" alt="Escudo FC San Bernardo" class="club-logo" />
+      <div class="brand-text">
+        <span class="badge-club">FC SAN BERNARDO</span>
+        <h1>COACH BOARD · FÚTBOL 7</h1>
+      </div>
     </div>
     <div class="header-actions">
-      <button id="btn-editar-nomina" class="btn-action" title="Editar jugadores, dorsales y estadísticas">✏️ Editar Nómina</button>
+      <button id="btn-editar-nomina" class="btn-action" title="Editar jugadores, dorsales y estadísticas">✏️ Nómina</button>
       <button id="btn-reset-campo" class="btn-action btn-secondary" title="Restaurar posiciones 1-2-1-2">↺ Reset</button>
     </div>
   </header>
@@ -31,37 +35,52 @@
     <!-- TAB 1: CAMPO -->
     <section id="tab-campo" class="tab-panel active">
       <div class="toolbar-info">
-        <span>Sistema <strong>1 · 2 · 1 · 2</strong></span>
-        <span id="estado-modo">Arrastra para mover · Toca suplente + titular para cambiar</span>
+        <span class="sys-pill">Sistema <strong>1 · 2 · 1 · 2</strong></span>
+        <span id="estado-modo">Arrastra en cancha · Toca suplente + titular para cambiar</span>
       </div>
 
       <div id="campo-tactico" class="pitch">
+        <img src="logo-fcsb.png" alt="" class="pitch-watermark" aria-hidden="true" />
         <div class="pitch-line center-line"></div>
         <div class="pitch-circle"></div>
         <div class="pitch-box top-box"></div>
         <div class="pitch-box bottom-box"></div>
-        <!-- Jugadores titulares se renderizan dinámicamente aquí -->
       </div>
 
       <div class="bench-section">
-        <h3>SUPLENTES — toca para ficha o para sustituir</h3>
-        <div id="lista-suplentes" class="bench-grid">
-          <!-- Suplentes se renderizan dinámicamente aquí -->
+        <div class="bench-header">
+          <h3>🔄 BANCA DE SUPLENTES</h3>
+          <span>Toca un suplente y luego al titular que sale</span>
         </div>
+        <div id="lista-suplentes" class="bench-grid"></div>
       </div>
 
       <!-- Ficha técnica del jugador seleccionado -->
       <div id="ficha-jugador" class="player-card">
         <div class="card-header">
           <div class="card-number" id="ficha-dorsal">1</div>
-          <div>
+          <div class="card-title-wrap">
             <h2 id="ficha-nombre">Frayban</h2>
             <p id="ficha-rol" class="card-role">🧤 Portero</p>
           </div>
-          <button id="btn-editar-ficha-actual" class="btn-mini">Editar</button>
+          <button id="btn-editar-ficha-actual" class="btn-mini">✏️ Editar</button>
         </div>
         <p id="ficha-desc" class="card-desc"></p>
         <div id="ficha-stats" class="stats-grid"></div>
+      </div>
+
+      <!-- Sede / Cancha oficial del equipo -->
+      <div class="venue-card">
+        <div class="venue-header">
+          <img src="logo-fcsb.png" alt="Escudo FC San Bernardo" class="venue-logo" />
+          <div>
+            <h3>📍 Nuestra Cancha · FC San Bernardo</h3>
+            <p>Cancha oficial · Fútbol 7 Nocturno</p>
+          </div>
+        </div>
+        <div class="venue-photo-wrap">
+          <img src="cancha-fcsb.jpg" alt="Cancha donde juega FC San Bernardo" class="venue-photo" />
+        </div>
       </div>
     </section>
 
@@ -141,30 +160,31 @@
                 <th>Rol Ofensivo</th>
               </tr>
             </thead>
-            <tbody>
-              <!-- Se llena dinámicamente desde la nómina -->
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL EDITOR DE NÓMINA -->
+  <!-- MODAL EDITOR DE NÓMINA EN ACORDEÓN PARA MÓVIL -->
   <div id="modal-nomina" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>✏️ Editor de Nómina FC San Bernardo</h2>
-        <button id="btn-cerrar-modal" class="btn-close">✕</button>
+        <div class="modal-title-group">
+          <img src="logo-fcsb.png" alt="" class="modal-logo" />
+          <h2>Editor de Nómina</h2>
+        </div>
+        <button id="btn-cerrar-modal" class="btn-close" aria-label="Cerrar">✕</button>
       </div>
-      <p class="modal-subtitle">Edita nombres, dorsales, roles, estadísticas o agrega nuevos jugadores. Los cambios se guardan en tu dispositivo.</p>
+      <p class="modal-subtitle">Toca un jugador para abrir su ficha completa y editar sin textos cortados.</p>
 
       <div id="editor-lista-jugadores" class="editor-list"></div>
 
       <div class="modal-footer">
-        <button id="btn-agregar-jugador" class="btn-action">+ Agregar Suplente</button>
-        <button id="btn-restaurar-fabrica" class="btn-action btn-danger">Restaurar Plantilla Original</button>
-        <button id="btn-guardar-nomina" class="btn-action btn-primary">Guardar Cambios</button>
+        <button id="btn-agregar-jugador" class="btn-action">+ Nuevo</button>
+        <button id="btn-restaurar-fabrica" class="btn-action btn-danger">Restaurar</button>
+        <button id="btn-guardar-nomina" class="btn-action btn-primary">💾 Guardar</button>
       </div>
     </div>
   </div>

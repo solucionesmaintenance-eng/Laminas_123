@@ -1,12 +1,13 @@
 :root {
-  --bg: #0b1120;
-  --surface: #111827;
+  --bg: #070d19;
+  --surface: #0f172a;
   --surface-2: #1e293b;
   --border: #334155;
   --text: #f8fafc;
-  --muted: #94a3b8;
-  --primary: #2563eb;
-  --accent: #facc15;
+  --muted: #cbd5e1;
+  --club-blue: #0038a8;
+  --club-blue-dark: #002366;
+  --club-gold: #ffd100;
   --pitch-1: #14532d;
   --pitch-2: #166534;
   --danger: #dc2626;
@@ -23,13 +24,14 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding-bottom: 2rem;
+  padding-bottom: 2.5rem;
 }
 
+/* HEADER CON ESCUDO DEL CLUB */
 .topbar {
-  background: #0f172a;
-  border-bottom: 1px solid var(--border);
-  padding: 0.85rem 1rem;
+  background: linear-gradient(90deg, #06112b 0%, #0d214f 60%, #06112b 100%);
+  border-bottom: 2px solid var(--club-gold);
+  padding: 0.65rem 0.9rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -37,61 +39,80 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.club-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
 }
 
 .badge-club {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--club-gold);
   letter-spacing: 0.06em;
   display: block;
 }
 
 .topbar h1 {
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 800;
+  color: #ffffff;
 }
 
 .header-actions {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .btn-action {
-  background: var(--primary);
+  background: var(--club-blue);
   color: #fff;
-  border: none;
-  padding: 0.48rem 0.75rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  border: 1px solid rgba(255, 209, 0, 0.5);
+  padding: 0.5rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .btn-secondary {
   background: var(--surface-2);
-  border: 1px solid var(--border);
+  border-color: var(--border);
 }
 
 .btn-danger {
   background: var(--danger);
+  border: none;
 }
 
 .btn-primary {
-  background: #16a34a;
+  background: #15803d;
+  border: 1px solid #4ade80;
 }
 
 .btn-mini {
   margin-left: auto;
   background: var(--surface-2);
-  color: var(--accent);
+  color: var(--club-gold);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.3rem 0.6rem;
-  font-size: 0.75rem;
+  border-radius: 8px;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
+/* TABS */
 .tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -103,17 +124,17 @@ body {
   background: transparent;
   color: var(--muted);
   border: none;
-  padding: 0.75rem 0.25rem;
-  font-size: 0.82rem;
-  font-weight: 600;
+  padding: 0.8rem 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
 }
 
 .tab-btn.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  background: rgba(250, 204, 21, 0.06);
+  color: var(--club-gold);
+  border-bottom-color: var(--club-gold);
+  background: rgba(255, 209, 0, 0.08);
 }
 
 .container {
@@ -122,22 +143,27 @@ body {
   padding: 0.9rem;
 }
 
-.tab-panel {
-  display: none;
-}
-
-.tab-panel.active {
-  display: block;
-}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
 
 .toolbar-info {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-bottom: 0.6rem;
-  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: #f1f5f9;
+  margin-bottom: 0.65rem;
+  gap: 0.4rem;
+}
+
+.sys-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--club-gold);
+  color: var(--club-gold);
+  padding: 0.24rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
 }
 
 /* CANCHA */
@@ -145,7 +171,7 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  max-height: 520px;
+  max-height: 550px;
   background: repeating-linear-gradient(
     0deg,
     var(--pitch-1),
@@ -153,12 +179,24 @@ body {
     var(--pitch-2) 10%,
     var(--pitch-2) 20%
   );
-  border: 2px solid rgba(255, 255, 255, 0.65);
+  border: 2px solid rgba(255, 255, 255, 0.75);
   border-radius: 14px;
   overflow: hidden;
   user-select: none;
   touch-action: none;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.pitch-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  opacity: 0.16;
+  pointer-events: none;
 }
 
 .pitch-line.center-line {
@@ -174,8 +212,8 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 96px;
-  height: 96px;
+  width: 108px;
+  height: 108px;
   border: 2px solid rgba(255, 255, 255, 0.45);
   border-radius: 50%;
   transform: translate(-50%, -50%);
@@ -183,21 +221,16 @@ body {
 
 .pitch-box {
   position: absolute;
-  left: 24%;
-  width: 52%;
+  left: 22%;
+  width: 56%;
   height: 15%;
   border: 2px solid rgba(255, 255, 255, 0.45);
 }
 
-.top-box {
-  top: -2px;
-}
+.top-box { top: -2px; }
+.bottom-box { bottom: -2px; }
 
-.bottom-box {
-  bottom: -2px;
-}
-
-/* FICHAS EN CAMPO */
+/* FICHAS EN CAMPO MÁS GRANDES Y CON MEJOR CONTRASTE */
 .jugador-campo {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -206,111 +239,138 @@ body {
   align-items: center;
   cursor: grab;
   z-index: 10;
-  width: 72px;
+  width: 96px;
   text-align: center;
 }
 
-.jugador-campo:active {
-  cursor: grabbing;
-}
+.jugador-campo:active { cursor: grabbing; }
 
 .chip-circle {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
-  border: 2px solid #ffffff;
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.95rem;
+  background: linear-gradient(135deg, var(--club-blue), var(--club-blue-dark));
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 1.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
 }
 
 .jugador-campo.gk .chip-circle {
-  background: linear-gradient(135deg, #eab308, #ca8a04);
-  color: #0f172a;
+  background: linear-gradient(135deg, #ffd100, #eab308);
+  color: #0b132b;
 }
 
 .jugador-campo.activo .chip-circle {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45);
+  border-color: var(--club-gold);
+  box-shadow: 0 0 0 4px rgba(255, 209, 0, 0.6);
 }
 
 .chip-name {
-  margin-top: 3px;
-  background: rgba(15, 23, 42, 0.88);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 6px;
+  margin-top: 4px;
+  background: rgba(6, 17, 43, 0.94);
+  border: 1px solid rgba(255, 209, 0, 0.45);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 7px;
   white-space: nowrap;
-  max-width: 74px;
+  max-width: 96px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* SUPLENTES */
+/* BANCA DE SUPLENTES CON LETRA GRANDE Y ALTO CONTRASTE */
 .bench-section {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem;
 }
 
-.bench-section h3 {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.04em;
+.bench-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.7rem;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.bench-header h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--club-gold);
+}
+
+.bench-header span {
+  font-size: 0.82rem;
+  color: #e2e8f0;
 }
 
 .bench-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.6rem;
 }
 
 .jugador-suplente {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: #1e293b;
+  border: 1.5px solid #64748b;
+  color: #ffffff;
   border-radius: 10px;
-  padding: 0.45rem 0.7rem;
+  padding: 0.65rem 0.75rem;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.6rem;
   cursor: pointer;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: left;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .jugador-suplente .sub-num {
-  background: var(--surface-2);
-  color: var(--accent);
-  font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 0.75rem;
+  background: var(--club-blue);
+  color: var(--club-gold);
+  border: 1px solid var(--club-gold);
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.jugador-suplente .sub-name {
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .jugador-suplente.seleccionado-cambio {
-  border-color: var(--accent);
-  background: rgba(250, 204, 21, 0.15);
-  transform: scale(1.04);
+  border-color: var(--club-gold);
+  background: rgba(255, 209, 0, 0.24);
+  transform: scale(1.03);
 }
 
 .modo-sustitucion .jugador-campo .chip-circle {
-  animation: pulso-cambio 0.9s infinite alternate;
+  animation: pulso-cambio 0.85s infinite alternate;
 }
 
 @keyframes pulso-cambio {
-  from { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.5); }
-  to { box-shadow: 0 0 0 7px rgba(250, 204, 21, 0); }
+  from { box-shadow: 0 0 0 0 rgba(255, 209, 0, 0.7); }
+  to { box-shadow: 0 0 0 8px rgba(255, 209, 0, 0); }
 }
 
-/* TARJETA DETALLE */
-.player-card, .info-card {
+/* FICHA DETALLE Y TARJETAS */
+.player-card, .info-card, .venue-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -326,28 +386,35 @@ body {
 }
 
 .card-number {
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
   border-radius: 10px;
-  background: var(--primary);
+  background: var(--club-blue);
+  border: 1.5px solid var(--club-gold);
   color: #fff;
-  font-weight: 800;
-  font-size: 1.15rem;
+  font-weight: 900;
+  font-size: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-title-wrap h2 {
+  font-size: 1.15rem;
+  color: #ffffff;
 }
 
 .card-role {
-  font-size: 0.82rem;
-  color: var(--accent);
-  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--club-gold);
+  font-weight: 700;
 }
 
 .card-desc {
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: #cbd5e1;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #e2e8f0;
   margin-bottom: 0.85rem;
 }
 
@@ -359,55 +426,90 @@ body {
 
 .stat-box {
   background: var(--surface-2);
-  padding: 0.5rem;
+  padding: 0.55rem;
   border-radius: 8px;
   text-align: center;
 }
 
 .stat-label {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--muted);
   display: block;
 }
 
 .stat-val {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--club-gold);
+}
+
+/* TARJETA SEDE / CANCHA */
+.venue-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.venue-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.venue-header h3 {
+  font-size: 1rem;
+  color: var(--club-gold);
+}
+
+.venue-header p {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.venue-photo-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+
+.venue-photo {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
 }
 
 /* TEXTOS Y TABLAS */
 .info-card h2 {
-  font-size: 1rem;
+  font-size: 1.05rem;
   margin-bottom: 0.6rem;
-  color: var(--accent);
+  color: var(--club-gold);
 }
 
 .info-card p, .info-card li {
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: #cbd5e1;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #e2e8f0;
   margin-bottom: 0.45rem;
 }
 
-.clean-list {
-  padding-left: 1.1rem;
-}
+.clean-list { padding-left: 1.1rem; }
 
 .step-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
   margin-bottom: 0.75rem;
 }
 
 .step-pill {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  padding: 0.3rem 0.55rem;
+  padding: 0.35rem 0.6rem;
   border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .scenario-item {
@@ -417,57 +519,55 @@ body {
 }
 
 .scenario-item h3 {
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   margin-bottom: 0.25rem;
 }
 
-.table-wrap {
-  overflow-x: auto;
-}
+.table-wrap { overflow-x: auto; }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: 0.86rem;
 }
 
 th, td {
   text-align: left;
-  padding: 0.55rem;
+  padding: 0.6rem;
   border-bottom: 1px solid var(--border);
 }
 
 th {
-  color: var(--accent);
+  color: var(--club-gold);
   background: var(--surface-2);
 }
 
-/* MODAL EDITOR */
+/* ==================================================
+   MODAL EDITOR DE NÓMINA — DISEÑO ACORDEÓN PARA MÓVIL
+   ================================================== */
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.85);
+  background: rgba(2, 6, 23, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
+  padding: 0.6rem;
   z-index: 100;
 }
 
-.modal.hidden {
-  display: none;
-}
+.modal.hidden { display: none; }
 
 .modal-content {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--club-gold);
   border-radius: 14px;
   width: 100%;
-  max-width: 680px;
-  max-height: 88vh;
+  max-width: 640px;
+  max-height: 90vh;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
+  padding: 0.9rem;
 }
 
 .modal-header {
@@ -476,23 +576,38 @@ th {
   align-items: center;
 }
 
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .modal-header h2 {
-  font-size: 1rem;
-  color: var(--accent);
+  font-size: 1.08rem;
+  color: var(--club-gold);
 }
 
 .btn-close {
-  background: transparent;
-  border: none;
-  color: var(--muted);
-  font-size: 1.2rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 1.15rem;
   cursor: pointer;
 }
 
 .modal-subtitle {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--muted);
-  margin: 0.35rem 0 0.75rem;
+  margin: 0.4rem 0 0.75rem;
 }
 
 .editor-list {
@@ -500,55 +615,133 @@ th {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  padding-right: 0.25rem;
+  gap: 0.6rem;
+  padding-right: 0.2rem;
 }
 
-.editor-row {
+.editor-card {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 0.65rem;
-  display: grid;
-  grid-template-columns: 56px 1fr 1fr auto;
-  gap: 0.45rem;
-  align-items: center;
+  overflow: hidden;
 }
 
-.editor-row input, .editor-row select, .editor-row textarea {
-  background: #0f172a;
-  border: 1px solid var(--border);
-  color: #fff;
-  padding: 0.4rem;
+.editor-card-summary {
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.summary-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.summary-badge {
+  background: var(--club-blue);
+  color: var(--club-gold);
+  font-weight: 900;
+  padding: 3px 8px;
   border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.summary-name {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #fff;
+}
+
+.summary-status {
   font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: var(--club-gold);
+  border: 1px solid var(--border);
+}
+
+.editor-card-body {
+  display: none;
+  padding: 0.85rem;
+  border-top: 1px solid var(--border);
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.editor-card.abierto .editor-card-body {
+  display: flex;
+}
+
+.field-grid-2 {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 0.55rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.field-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--club-gold);
+}
+
+.editor-card input,
+.editor-card select,
+.editor-card textarea {
+  background: #0b1120;
+  border: 1px solid #475569;
+  color: #ffffff;
+  padding: 0.58rem 0.68rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
   width: 100%;
 }
 
-.editor-row textarea {
-  grid-column: 1 / -1;
+.editor-card textarea {
+  min-height: 70px;
   resize: vertical;
-  min-height: 44px;
+  line-height: 1.45;
 }
 
-.editor-stats {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.4rem;
-}
-
-.editor-stat-item {
+.editor-stats-stack {
   display: flex;
-  gap: 0.25rem;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.editor-stat-row {
+  display: grid;
+  grid-template-columns: 1fr 82px;
+  gap: 0.45rem;
+}
+
+.btn-delete-player {
+  background: rgba(220, 38, 38, 0.2);
+  color: #fca5a5;
+  border: 1px solid var(--danger);
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.2rem;
 }
 
 .modal-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--border);
 }

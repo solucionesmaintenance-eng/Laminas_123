@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'fcsb_coach_board_v1';
+const STORAGE_KEY = 'fcsb_coach_board_v2';
 
 const PLANTILLA_DEFAULT = [
   {
@@ -50,7 +50,6 @@ const PLANTILLA_DEFAULT = [
     rolDef: 'Presiona portero', rolOf: 'Referencia, define',
     stats: [{ k: 'Gol', v: 89 }, { k: 'Movim.', v: 86 }, { k: 'Defensa', v: 25 }]
   },
-  // SUPLENTES
   {
     id: 'p9', numero: 9, nombre: 'Gato', rol: '🔄 Suplente · Extremo/Lateral', titular: false, esPortero: false,
     x: 20, y: 40,
@@ -92,7 +91,6 @@ let plantilla = cargarPlantilla();
 let jugadorActivoId = 'p1';
 let suplenteCambioId = null;
 
-// Variables de arrastre
 let jugadorArrastradoEl = null;
 let jugadorArrastradoObj = null;
 let inicioX = 0, inicioY = 0;
@@ -171,7 +169,7 @@ function renderizarSuplentes() {
     btn.type = 'button';
     btn.className = `jugador-suplente ${suplenteCambioId === j.id ? 'seleccionado-cambio' : ''}`;
     btn.dataset.id = j.id;
-    btn.innerHTML = `<span class="sub-num">${j.numero}</span> <span>${j.nombre}</span>`;
+    btn.innerHTML = `<span class="sub-num">#${j.numero}</span> <span class="sub-name">${j.nombre}</span>`;
 
     btn.addEventListener('click', () => {
       jugadorActivoId = j.id;
@@ -195,10 +193,10 @@ function actualizarEstadoSustitucion() {
   if (suplenteCambioId) {
     const sup = plantilla.find(p => p.id === suplenteCambioId);
     campo.classList.add('modo-sustitucion');
-    estado.textContent = `Cambio activo: toca al titular que sale por ${sup ? sup.nombre : ''}`;
+    estado.textContent = `⚡ Cambio activo: toca al titular que sale por #${sup ? sup.numero + ' ' + sup.nombre : ''}`;
   } else {
     campo.classList.remove('modo-sustitucion');
-    estado.textContent = 'Arrastra para mover · Toca suplente + titular para cambiar';
+    estado.textContent = 'Arrastra en cancha · Toca suplente + titular para cambiar';
   }
   renderizarSuplentes();
 }
@@ -240,9 +238,6 @@ function renderizarTablaResumen() {
   `).join('');
 }
 
-// ==========================================
-// ARRASTRE Y SUSTITUCIÓN EN CAMPO
-// ==========================================
 function inicializarEventosCampo() {
   const campo = document.getElementById('campo-tactico');
 
@@ -275,8 +270,8 @@ function inicializarEventosCampo() {
     let x = ((pt.clientX - rect.left) / rect.width) * 100;
     let y = ((pt.clientY - rect.top) / rect.height) * 100;
 
-    x = Math.max(8, Math.min(92, Math.round(x * 10) / 10));
-    y = Math.max(8, Math.min(92, Math.round(y * 10) / 10));
+    x = Math.max(9, Math.min(91, Math.round(x * 10) / 10));
+    y = Math.max(9, Math.min(91, Math.round(y * 10) / 10));
 
     jugadorArrastradoObj.x = x;
     jugadorArrastradoObj.y = y;
@@ -291,7 +286,6 @@ function inicializarEventosCampo() {
     if (seMovio) {
       guardarPlantilla();
     } else if (jugadorArrastradoObj) {
-      // Fue un toque/clic limpio
       if (suplenteCambioId) {
         ejecutarSustitucion(jugadorArrastradoObj.id, suplenteCambioId);
       } else {
@@ -329,7 +323,6 @@ function ejecutarSustitucion(titularId, suplenteId) {
   const suplente = plantilla.find(p => p.id === suplenteId);
   if (!titular || !suplente) return;
 
-  // Heredar posición táctica en el campo
   const posX = titular.x;
   const posY = titular.y;
 
@@ -346,7 +339,7 @@ function ejecutarSustitucion(titularId, suplenteId) {
 }
 
 // ==========================================
-// EDITOR DE NÓMINA (MODAL)
+// EDITOR DE NÓMINA EN ACORDEÓN
 // ==========================================
 function inicializarModalEditor() {
   const modal = document.getElementById('modal-nomina');
@@ -357,13 +350,16 @@ function inicializarModalEditor() {
   const btnGuardar = document.getElementById('btn-guardar-nomina');
   const btnRestaurar = document.getElementById('btn-restaurar-fabrica');
 
-  const abrir = () => {
-    construirFormularioNomina();
+  btnAbrir.addEventListener('click', () => {
+    construirFormularioNomina(null);
     modal.classList.remove('hidden');
-  };
+  });
 
-  btnAbrir.addEventListener('click', abrir);
-  btnAbrirFicha.addEventListener('click', abrir);
+  btnAbrirFicha.addEventListener('click', () => {
+    construirFormularioNomina(jugadorActivoId);
+    modal.classList.remove('hidden');
+  });
+
   btnCerrar.addEventListener('click', () => modal.classList.add('hidden'));
 
   btnAgregar.addEventListener('click', () => {
@@ -377,29 +373,29 @@ function inicializarModalEditor() {
       esPortero: false,
       x: 50,
       y: 50,
-      desc: 'Descripción táctica del jugador.',
+      desc: 'Indicaciones tácticas del jugador.',
       rolDef: 'Cobertura',
       rolOf: 'Apoyo',
       stats: [{ k: 'Físico', v: 80 }, { k: 'Pase', v: 80 }, { k: 'Defensa', v: 80 }]
     });
-    construirFormularioNomina();
+    construirFormularioNomina(nuevoId);
   });
 
   btnGuardar.addEventListener('click', () => {
-    const filas = document.querySelectorAll('.editor-row');
+    const tarjetas = document.querySelectorAll('.editor-card');
     const nuevaLista = [];
 
-    filas.forEach(fila => {
-      const id = fila.dataset.id;
+    tarjetas.forEach(card => {
+      const id = card.dataset.id;
       const previo = plantilla.find(p => p.id === id);
-      const numero = parseInt(fila.querySelector('.inp-num').value, 10) || 0;
-      const nombre = fila.querySelector('.inp-nombre').value.trim() || 'Jugador';
-      const rol = fila.querySelector('.inp-rol').value.trim() || 'Jugador';
-      const estado = fila.querySelector('.inp-estado').value;
-      const desc = fila.querySelector('.inp-desc').value.trim();
+      const numero = parseInt(card.querySelector('.inp-num').value, 10) || 0;
+      const nombre = card.querySelector('.inp-nombre').value.trim() || 'Jugador';
+      const rol = card.querySelector('.inp-rol').value.trim() || 'Jugador';
+      const estado = card.querySelector('.inp-estado').value;
+      const desc = card.querySelector('.inp-desc').value.trim();
 
-      const statInputs = fila.querySelectorAll('.editor-stat-item');
-      const stats = Array.from(statInputs).map(st => ({
+      const statRows = card.querySelectorAll('.editor-stat-row');
+      const stats = Array.from(statRows).map(st => ({
         k: st.querySelector('.st-k').value.trim() || 'Stat',
         v: parseInt(st.querySelector('.st-v').value, 10) || 75
       }));
@@ -427,38 +423,89 @@ function inicializarModalEditor() {
     suplenteCambioId = null;
     jugadorActivoId = 'p1';
     guardarPlantilla();
-    construirFormularioNomina();
+    construirFormularioNomina('p1');
     renderizarTodo();
   });
 }
 
-function construirFormularioNomina() {
+function construirFormularioNomina(abrirId) {
   const lista = document.getElementById('editor-lista-jugadores');
   lista.innerHTML = '';
 
   plantilla.forEach(j => {
-    const row = document.createElement('div');
-    row.className = 'editor-row';
-    row.dataset.id = j.id;
+    const card = document.createElement('div');
+    card.className = `editor-card ${j.id === abrirId ? 'abierto' : ''}`;
+    card.dataset.id = j.id;
 
     const statsHTML = (j.stats || []).map(s => `
-      <div class="editor-stat-item">
-        <input type="text" class="st-k" value="${s.k}" placeholder="Atributo" />
+      <div class="editor-stat-row">
+        <input type="text" class="st-k" value="${s.k}" placeholder="Atributo (ej. Pase)" />
         <input type="number" class="st-v" value="${s.v}" min="1" max="99" />
       </div>
     `).join('');
 
-    row.innerHTML = `
-      <input type="number" class="inp-num" value="${j.numero}" min="1" max="99" title="Dorsal" />
-      <input type="text" class="inp-nombre" value="${j.nombre}" placeholder="Nombre" />
-      <input type="text" class="inp-rol" value="${j.rol}" placeholder="Rol táctico" />
-      <select class="inp-estado">
-        <option value="titular" ${j.titular ? 'selected' : ''}>Titular</option>
-        <option value="suplente" ${!j.titular ? 'selected' : ''}>Suplente</option>
-      </select>
-      <textarea class="inp-desc" placeholder="Indicaciones tácticas">${j.desc}</textarea>
-      <div class="editor-stats">${statsHTML}</div>
+    card.innerHTML = `
+      <div class="editor-card-summary">
+        <div class="summary-left">
+          <span class="summary-badge">#${j.numero}</span>
+          <span class="summary-name">${j.nombre}</span>
+        </div>
+        <span class="summary-status">${j.titular ? 'Titular' : 'Suplente'} ▾</span>
+      </div>
+      <div class="editor-card-body">
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label>Dorsal</label>
+            <input type="number" class="inp-num" value="${j.numero}" min="1" max="99" />
+          </div>
+          <div class="field-group">
+            <label>Nombre</label>
+            <input type="text" class="inp-nombre" value="${j.nombre}" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Posición / Rol Táctico</label>
+          <input type="text" class="inp-rol" value="${j.rol}" />
+        </div>
+
+        <div class="field-group">
+          <label>Condición en el equipo</label>
+          <select class="inp-estado">
+            <option value="titular" ${j.titular ? 'selected' : ''}>Titular en campo</option>
+            <option value="suplente" ${!j.titular ? 'selected' : ''}>Suplente en banca</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>Indicaciones Tácticas</label>
+          <textarea class="inp-desc">${j.desc}</textarea>
+        </div>
+
+        <div class="field-group">
+          <label>Estadísticas (Nombre y Valor)</label>
+          <div class="editor-stats-stack">${statsHTML}</div>
+        </div>
+
+        <button type="button" class="btn-delete-player">🗑 Eliminar jugador</button>
+      </div>
     `;
-    lista.appendChild(row);
+
+    card.querySelector('.editor-card-summary').addEventListener('click', () => {
+      const estabaAbierto = card.classList.contains('abierto');
+      document.querySelectorAll('.editor-card').forEach(c => c.classList.remove('abierto'));
+      if (!estabaAbierto) card.classList.add('abierto');
+    });
+
+    card.querySelector('.btn-delete-player').addEventListener('click', () => {
+      if (plantilla.length <= 7) {
+        alert('Debe haber al menos 7 jugadores en la plantilla.');
+        return;
+      }
+      plantilla = plantilla.filter(item => item.id !== j.id);
+      construirFormularioNomina(null);
+    });
+
+    lista.appendChild(card);
   });
 }
