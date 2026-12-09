@@ -1,94 +1,94 @@
-const STORAGE_KEY = 'fcsb_coach_board_v3';
+const STORAGE_KEY = 'fcsb_coach_board_v4';
 
 const PLANTILLA_DEFAULT = [
   {
-    id: 'p1', numero: 1, nombre: 'Frayban', rol: '🧤 Portero', titular: true, esPortero: true,
+    id: 'p_maikol', numero: 13, nombre: 'Maikol', rol: '🧤 Arquero', titular: true, esPortero: true,
     x: 50, y: 88,
-    desc: 'Última línea y primer eslabón del ataque. Distribución rápida activa el contragolpe. Organiza la defensa con voz constante.',
-    rolDef: 'Última línea', rolOf: 'Salida al #5',
-    stats: [{ k: 'Posición', v: 94 }, { k: 'Reflejos', v: 82 }, { k: 'Salida', v: 86 }]
+    desc: 'Última línea y primer eslabón del ataque. Distribución rápida activa el contragolpe y ordena el bloque defensivo.',
+    rolDef: 'Última línea', rolOf: 'Salida rápida',
+    stats: [{ k: 'Reflejos', v: 88 }, { k: 'Posición', v: 86 }, { k: 'Salida', v: 85 }]
   },
   {
-    id: 'p2', numero: 2, nombre: 'Yamamoto', rol: '🛡 Central Derecho', titular: true, esPortero: false,
+    id: 'p_yamamoto', numero: 2, nombre: 'Yamamoto', rol: '🛡 Central Derecho', titular: true, esPortero: false,
     x: 68, y: 72,
-    desc: 'Eje del bloque defensivo junto a Jhair y Jeison. Cubre el carril derecho cuando Junior (#4) sube. Primer pase limpio al pivote.',
-    rolDef: 'Carril der.', rolOf: '1er pase al #5',
-    stats: [{ k: 'Defensa', v: 84 }, { k: 'Pase', v: 78 }, { k: 'Posición', v: 82 }]
+    desc: 'Eje del bloque defensivo derecho. Cubre el carril derecho y asegura el primer pase limpio hacia Edson o Sebastian.',
+    rolDef: 'Cierre derecho', rolOf: '1er pase limpio',
+    stats: [{ k: 'Defensa', v: 86 }, { k: 'Pase', v: 80 }, { k: 'Posición', v: 84 }]
   },
   {
-    id: 'p3', numero: 3, nombre: 'Jhair', rol: '🛡 Central Izquierdo', titular: true, esPortero: false,
+    id: 'p_vesga', numero: 14, nombre: 'Vesga', rol: '🛡 Central · Medio Centro', titular: true, esPortero: false,
     x: 32, y: 72,
-    desc: 'Espejo de Yamamoto en carril izquierdo. Cuando Carlier (#7) sube, Jhair cubre el espacio. Nunca abandona su zona.',
-    rolDef: 'Carril izq.', rolOf: '1er pase al #5',
-    stats: [{ k: 'Defensa', v: 85 }, { k: 'Pase', v: 76 }, { k: 'Posición', v: 81 }]
+    desc: 'Central izquierdo con vocación de mediocentro. Aporta salida clara desde el fondo y respaldo en la contención.',
+    rolDef: 'Cierre izq. / Apoyo', rolOf: 'Salida y equilibrio',
+    stats: [{ k: 'Defensa', v: 84 }, { k: 'Pase', v: 82 }, { k: 'Posición', v: 83 }]
   },
   {
-    id: 'p5', numero: 5, nombre: 'Jeison', rol: '⭐ Volante Central · Cerebro', titular: true, esPortero: false,
-    x: 50, y: 50,
-    desc: 'Conecta defensa y ataque. Siempre debe tener mínimo 2 opciones de pase. En defensa equilibra; en ataque distribuye.',
-    rolDef: 'Presiona, equilibra', rolOf: 'Cerebro, distribuye',
-    stats: [{ k: 'Pase', v: 92 }, { k: 'Visión', v: 90 }, { k: 'Defensa', v: 76 }]
+    id: 'p_edson', numero: 18, nombre: 'Edson', rol: '⚙️ Mediocentro', titular: true, esPortero: false,
+    x: 50, y: 52,
+    desc: 'Ancla en la línea de 3 volantes. Equilibra transiciones, recupera en zona media y conecta defensa con ataque.',
+    rolDef: 'Contención eje', rolOf: 'Distribución corta',
+    stats: [{ k: 'Defensa', v: 85 }, { k: 'Pase', v: 84 }, { k: 'Físico', v: 86 }]
   },
   {
-    id: 'p7', numero: 7, nombre: 'Carlier', rol: '💪 Volante-Extremo Izq', titular: true, esPortero: false,
-    x: 18, y: 48,
-    desc: 'Jugador de ida y vuelta. Sube hasta línea de fondo y baja al área. Regla clave: nunca subir si Junior (#4) también subió.',
-    rolDef: 'Baja a cubrir', rolOf: 'Sube banda, centra',
-    stats: [{ k: 'Físico', v: 92 }, { k: 'Velocidad', v: 88 }, { k: 'Defensa', v: 77 }]
+    id: 'p_sebastian', numero: 10, nombre: 'Sebastian', rol: '⭐ Armador', titular: true, esPortero: false,
+    x: 20, y: 46,
+    desc: 'Conductor creativo del equipo. Filtra pases entre líneas, maneja los tiempos y abastece a los delanteros.',
+    rolDef: 'Presión tras pérdida', rolOf: 'Creación y último pase',
+    stats: [{ k: 'Visión', v: 91 }, { k: 'Pase', v: 90 }, { k: 'Técnica', v: 89 }]
   },
   {
-    id: 'p4', numero: 4, nombre: 'Junior', rol: '💪 Volante-Extremo Der', titular: true, esPortero: false,
-    x: 82, y: 48,
-    desc: 'Mismo rol que Carlier en banda derecha. Coordinación obligatoria: nunca ambos laterales arriba al mismo tiempo.',
-    rolDef: 'Baja a cubrir', rolOf: 'Sube banda, centra',
-    stats: [{ k: 'Físico', v: 90 }, { k: 'Velocidad', v: 88 }, { k: 'Defensa', v: 80 }]
+    id: 'p_alejo', numero: 9, nombre: 'Alejo', rol: '⚡ Delantero o Ala', titular: true, esPortero: false,
+    x: 80, y: 46,
+    desc: 'Atacante versátil por banda o como referencia. Desborda en velocidad y pisa el área para definir.',
+    rolDef: 'Presión banda', rolOf: 'Desborde y gol',
+    stats: [{ k: 'Gol', v: 88 }, { k: 'Velocidad', v: 87 }, { k: 'Físico', v: 85 }]
   },
   {
-    id: 'p10', numero: 10, nombre: 'Plin', rol: '⚡ Delantero · Referencia', titular: true, esPortero: false,
+    id: 'p_jhair', numero: 23, nombre: 'Jhair', rol: '⚡ Delantero o Ala', titular: true, esPortero: false,
     x: 50, y: 20,
-    desc: 'Punta de lanza. Presiona al portero rival en pérdida para evitar salidas limpias. Busca espacios, recibe y define.',
-    rolDef: 'Presiona portero', rolOf: 'Referencia, define',
-    stats: [{ k: 'Gol', v: 89 }, { k: 'Movim.', v: 86 }, { k: 'Defensa', v: 25 }]
+    desc: 'Punta de lanza y extremo desequilibrante. Presiona la salida rival, ataca los espacios y define en el área.',
+    rolDef: 'Presión salida', rolOf: 'Ruptura y definición',
+    stats: [{ k: 'Velocidad', v: 89 }, { k: 'Gol', v: 87 }, { k: 'Movim.', v: 86 }]
   },
   {
-    id: 'p9', numero: 9, nombre: 'Gato', rol: '🔄 Suplente · Extremo/Lateral', titular: false, esPortero: false,
-    x: 20, y: 40,
-    desc: 'Cubre el puesto de Carlier (#7) o Junior (#4). Desequilibrante en 1v1 para dar frescura en las bandas.',
-    rolDef: 'Relevo banda', rolOf: 'Desborde 1v1',
-    stats: [{ k: 'Velocidad', v: 88 }, { k: 'Regate', v: 84 }, { k: 'Físico', v: 80 }]
+    id: 'p_plin', numero: 8, nombre: 'Julián Plin', rol: '🔄 Pivote · Armador', titular: false, esPortero: false,
+    x: 50, y: 50,
+    desc: 'Relevo de jerarquía en el mediocampo. Combina recuperación de pivote con visión de armador para manejar el partido.',
+    rolDef: 'Equilibrio pivote', rolOf: 'Organización y pase',
+    stats: [{ k: 'Pase', v: 89 }, { k: 'Visión', v: 88 }, { k: 'Físico', v: 84 }]
   },
   {
-    id: 'p8', numero: 8, nombre: 'Chuky', rol: '🔄 Suplente · Mediocampo', titular: false, esPortero: false,
-    x: 50, y: 54,
-    desc: 'Releva a Jeison (#5) como pivote. Motor del equipo, cubre mucho campo y tiene llegada al área.',
-    rolDef: 'Cobertura eje', rolOf: 'Llegada al área',
-    stats: [{ k: 'Físico', v: 90 }, { k: 'Pase', v: 78 }, { k: 'Defensa', v: 75 }]
+    id: 'p_negro9', numero: 99, nombre: 'Negro9', rol: '🔄 Pivote · Delantero', titular: false, esPortero: false,
+    x: 50, y: 34,
+    desc: 'Jugador polivalente de potencia física. Puede sostener el mediocampo como pivote o jugar arriba como delantero.',
+    rolDef: 'Choque y recuperación', rolOf: 'Pivoteo / Área',
+    stats: [{ k: 'Físico', v: 88 }, { k: 'Gol', v: 85 }, { k: 'Defensa', v: 80 }]
   },
   {
-    id: 'p11', numero: 11, nombre: 'Carrascal', rol: '🔄 Suplente · Extremo Ofensivo', titular: false, esPortero: false,
-    x: 75, y: 25,
-    desc: 'Variante ofensiva. Puede jugar como segundo delantero junto a Plin o abrir en banda cuando se busca el gol.',
-    rolDef: 'Presión alta', rolOf: 'Segundo punta / Banda',
-    stats: [{ k: 'Ataque', v: 86 }, { k: 'Técnica', v: 82 }, { k: 'Defensa', v: 40 }]
+    id: 'p_carlos', numero: 7, nombre: 'Carlos', rol: '🔄 Pasador · Medio Campo', titular: false, esPortero: false,
+    x: 30, y: 48,
+    desc: 'Mediocampista de toque preciso. Da claridad en la salida, cambia de frente y mantiene la posesión bajo presión.',
+    rolDef: 'Cobertura media', rolOf: 'Pase largo y control',
+    stats: [{ k: 'Pase', v: 90 }, { k: 'Técnica', v: 86 }, { k: 'Visión', v: 85 }]
   },
   {
-    id: 'p13', numero: 13, nombre: 'Maikol', rol: '🔄 Suplente · Delantero', titular: false, esPortero: false,
-    x: 50, y: 18,
-    desc: 'Suplente de Plin (#10). Referencia arriba, presión al portero y definición clara.',
-    rolDef: 'Presión salida', rolOf: 'Referencia área',
-    stats: [{ k: 'Gol', v: 84 }, { k: 'Movim.', v: 82 }, { k: 'Presión', v: 78 }]
+    id: 'p_lobo', numero: 4, nombre: 'Lobo', rol: '🔄 Central Derecho', titular: false, esPortero: false,
+    x: 68, y: 72,
+    desc: 'Relevo natural para el sector derecho de la defensa. Firme en el mano a mano y seguro en el juego aéreo.',
+    rolDef: 'Marca sector der.', rolOf: 'Despeje y apoyo',
+    stats: [{ k: 'Defensa', v: 85 }, { k: 'Físico', v: 86 }, { k: 'Posición', v: 82 }]
   },
   {
-    id: 'p22', numero: 22, nombre: 'Flaco', rol: '🔄 Suplente · Portero', titular: false, esPortero: true,
-    x: 50, y: 88,
-    desc: 'Segundo portero. Salida rápida al #5, organización vocal de la defensa y distribución precisa.',
-    rolDef: 'Última línea', rolOf: 'Saque rápido',
-    stats: [{ k: 'Posición', v: 82 }, { k: 'Reflejos', v: 78 }, { k: 'Salida', v: 80 }]
+    id: 'p_millonarios', numero: 6, nombre: 'Millonarios', rol: '🔄 Medio Centro', titular: false, esPortero: false,
+    x: 50, y: 52,
+    desc: 'Volante central de ida y vuelta. Refuerza la marca en el medio campo y aporta intensidad en la recuperación.',
+    rolDef: 'Presión y marca', rolOf: 'Apoyo en transición',
+    stats: [{ k: 'Físico', v: 87 }, { k: 'Defensa', v: 84 }, { k: 'Pase', v: 81 }]
   }
 ];
 
 let plantilla = cargarPlantilla();
-let jugadorActivoId = 'p1';
+let jugadorActivoId = 'p_maikol';
 let suplenteCambioId = null;
 
 let jugadorArrastradoEl = null;
@@ -466,9 +466,9 @@ function inicializarModalEditor() {
   btnRestaurar.addEventListener('click', () => {
     plantilla = JSON.parse(JSON.stringify(PLANTILLA_DEFAULT));
     suplenteCambioId = null;
-    jugadorActivoId = 'p1';
+    jugadorActivoId = 'p_maikol';
     guardarPlantilla();
-    construirFormularioNomina('p1');
+    construirFormularioNomina('p_maikol');
     renderizarTodo();
   });
 }
