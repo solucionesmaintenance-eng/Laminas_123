@@ -477,89 +477,120 @@ function construirFormularioNomina(abrirId) {
   const lista = document.getElementById('editor-lista-jugadores');
   lista.innerHTML = '';
 
-  plantilla.forEach(j => {
-    const estaAbierto = j.id === abrirId;
-    const card = document.createElement('div');
-    card.className = `editor-card ${estaAbierto ? 'abierto' : ''}`;
-    card.dataset.id = j.id;
+  const titulares = plantilla.filter(j => j.titular);
+  const suplentes = plantilla.filter(j => !j.titular);
 
-    const statsHTML = (j.stats || []).map(s => `
-      <div class="editor-stat-row">
-        <input type="text" class="st-k" value="${escaparHTML(s.k)}" placeholder="Atributo (ej. Pase)" aria-label="Nombre de estadística" />
-        <input type="number" class="st-v" value="${escaparHTML(s.v)}" min="1" max="99" aria-label="Valor de estadística" />
-      </div>
-    `).join('');
+  const grupos = [
+    { titulo: `⚽ Titulares en Campo (${titulares.length})`, jugadores: titulares },
+    { titulo: `🔄 Banca de Suplentes (${suplentes.length})`, jugadores: suplentes }
+  ];
 
-    card.innerHTML = `
-      <button type="button" class="editor-card-summary" aria-expanded="${estaAbierto ? 'true' : 'false'}">
-        <span class="summary-left">
-          <span class="summary-badge">#${escaparHTML(j.numero)}</span>
-          <span class="summary-name">${escaparHTML(j.nombre)}</span>
-        </span>
-        <span class="summary-status">${j.titular ? 'Titular' : 'Suplente'} ▾</span>
-      </button>
-      <div class="editor-card-body">
-        <div class="field-grid-2">
-          <div class="field-group">
-            <label>Dorsal</label>
-            <input type="number" class="inp-num" value="${escaparHTML(j.numero)}" min="1" max="99" />
+  grupos.forEach(grupo => {
+    if (grupo.jugadores.length === 0) return;
+
+    const heading = document.createElement('div');
+    heading.className = 'editor-section-heading';
+    heading.textContent = grupo.titulo;
+    lista.appendChild(heading);
+
+    grupo.jugadores.forEach(j => {
+      const estaAbierto = j.id === abrirId;
+      const card = document.createElement('div');
+      card.className = `editor-card ${estaAbierto ? 'abierto' : ''}`;
+      card.dataset.id = j.id;
+
+      const statsHTML = (j.stats || []).map(s => `
+        <div class="editor-stat-row">
+          <input type="text" class="st-k" value="${escaparHTML(s.k)}" placeholder="Atributo (ej. Pase)" aria-label="Nombre de estadística" />
+          <input type="number" class="st-v" value="${escaparHTML(s.v)}" min="1" max="99" aria-label="Valor de estadística" />
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <button type="button" class="editor-card-summary" aria-expanded="${estaAbierto ? 'true' : 'false'}">
+          <span class="summary-left">
+            <span class="summary-badge">#${escaparHTML(j.numero)}</span>
+            <span class="summary-info">
+              <span class="summary-name">${escaparHTML(j.nombre)}</span>
+              <span class="summary-role">${escaparHTML(j.rol)}</span>
+            </span>
+          </span>
+          <span class="summary-right">
+            <span class="summary-status ${j.titular ? 'es-titular' : 'es-suplente'}">${j.titular ? 'Titular' : 'Suplente'}</span>
+            <span class="summary-chevron" aria-hidden="true">▾</span>
+          </span>
+        </button>
+        <div class="editor-card-body">
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label>Dorsal</label>
+              <input type="number" class="inp-num" value="${escaparHTML(j.numero)}" min="1" max="99" />
+            </div>
+            <div class="field-group">
+              <label>Nombre</label>
+              <input type="text" class="inp-nombre" value="${escaparHTML(j.nombre)}" />
+            </div>
           </div>
+
           <div class="field-group">
-            <label>Nombre</label>
-            <input type="text" class="inp-nombre" value="${escaparHTML(j.nombre)}" />
+            <label>Posición / Rol Táctico</label>
+            <input type="text" class="inp-rol" value="${escaparHTML(j.rol)}" />
           </div>
+
+          <div class="field-group">
+            <label>Condición en el equipo</label>
+            <select class="inp-estado">
+              <option value="titular" ${j.titular ? 'selected' : ''}>Titular en campo</option>
+              <option value="suplente" ${!j.titular ? 'selected' : ''}>Suplente en banca</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Indicaciones Tácticas</label>
+            <textarea class="inp-desc">${escaparHTML(j.desc)}</textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Estadísticas (Nombre y Valor)</label>
+            <div class="editor-stats-stack">${statsHTML}</div>
+          </div>
+
+          <button type="button" class="btn-delete-player">🗑 Eliminar jugador</button>
         </div>
+      `;
 
-        <div class="field-group">
-          <label>Posición / Rol Táctico</label>
-          <input type="text" class="inp-rol" value="${escaparHTML(j.rol)}" />
-        </div>
-
-        <div class="field-group">
-          <label>Condición en el equipo</label>
-          <select class="inp-estado">
-            <option value="titular" ${j.titular ? 'selected' : ''}>Titular en campo</option>
-            <option value="suplente" ${!j.titular ? 'selected' : ''}>Suplente en banca</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label>Indicaciones Tácticas</label>
-          <textarea class="inp-desc">${escaparHTML(j.desc)}</textarea>
-        </div>
-
-        <div class="field-group">
-          <label>Estadísticas (Nombre y Valor)</label>
-          <div class="editor-stats-stack">${statsHTML}</div>
-        </div>
-
-        <button type="button" class="btn-delete-player">🗑 Eliminar jugador</button>
-      </div>
-    `;
-
-    const summaryBtn = card.querySelector('.editor-card-summary');
-    summaryBtn.addEventListener('click', () => {
-      const estabaAbierto = card.classList.contains('abierto');
-      document.querySelectorAll('.editor-card').forEach(c => {
-        c.classList.remove('abierto');
-        const btn = c.querySelector('.editor-card-summary');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
+      const summaryBtn = card.querySelector('.editor-card-summary');
+      summaryBtn.addEventListener('click', () => {
+        const estabaAbierto = card.classList.contains('abierto');
+        document.querySelectorAll('.editor-card').forEach(c => {
+          c.classList.remove('abierto');
+          const btn = c.querySelector('.editor-card-summary');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+        if (!estabaAbierto) {
+          card.classList.add('abierto');
+          summaryBtn.setAttribute('aria-expanded', 'true');
+          setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+        }
       });
-      if (!estabaAbierto) {
-        card.classList.add('abierto');
-        summaryBtn.setAttribute('aria-expanded', 'true');
-      }
-    });
 
-    card.querySelector('.btn-delete-player').addEventListener('click', () => {
-      if (plantilla.length <= 7) {
-        alert('Debe haber al menos 7 jugadores en la plantilla.');
-        return;
-      }
-      plantilla = plantilla.filter(item => item.id !== j.id);
-      construirFormularioNomina(null);
-    });
+      card.querySelector('.btn-delete-player').addEventListener('click', () => {
+        if (plantilla.length <= 7) {
+          alert('Debe haber al menos 7 jugadores en la plantilla.');
+          return;
+        }
+        plantilla = plantilla.filter(item => item.id !== j.id);
+        construirFormularioNomina(null);
+      });
 
-    lista.appendChild(card);
+      lista.appendChild(card);
+    });
   });
+
+  if (abrirId) {
+    const abierta = lista.querySelector('.editor-card.abierto');
+    if (abierta) {
+      setTimeout(() => abierta.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+    }
+  }
 }

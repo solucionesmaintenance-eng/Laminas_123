@@ -622,16 +622,16 @@ th {
 }
 
 /* ==================================================
-   MODAL EDITOR DE NÓMINA EN ACORDEÓN
+   MODAL EDITOR DE NÓMINA REDISEÑADO (LIMPIO Y SIN RECORTES)
    ================================================== */
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.92);
+  background: rgba(2, 6, 23, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem;
+  padding: 0.65rem;
   z-index: 100;
 }
 
@@ -640,54 +640,60 @@ th {
 .modal-content {
   background: var(--surface-solid);
   border: 1.5px solid var(--club-gold);
-  border-radius: 14px;
+  border-radius: 16px;
   width: 100%;
   max-width: 640px;
-  max-height: 90vh;
+  max-height: 92vh;
   display: flex;
   flex-direction: column;
-  padding: 0.9rem;
+  padding: 1rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
 }
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
 }
 
 .modal-title-group {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .modal-logo {
   width: 34px;
   height: 34px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .modal-header h2 {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   color: var(--club-gold);
+  line-height: 1.2;
 }
 
 .btn-close {
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   color: #fff;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 1.15rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .modal-subtitle {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: var(--muted);
-  margin: 0.4rem 0 0.75rem;
+  margin: 0.45rem 0 0.85rem;
+  line-height: 1.4;
 }
 
 .editor-list {
@@ -695,67 +701,147 @@ th {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding-right: 0.2rem;
+  gap: 0.65rem;
+  padding-right: 0.25rem;
 }
 
+.editor-section-heading {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--club-gold);
+  padding: 0.35rem 0.2rem 0.1rem;
+  border-bottom: 1px solid rgba(255, 209, 0, 0.22);
+  margin-top: 0.2rem;
+}
+
+/* CLAVE DEL ARREGLO: flex-shrink: 0 evita que las tarjetas se aplasten y recorten el texto */
 .editor-card {
-  background: #16223b;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  flex-shrink: 0;
+  background: #131f38;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 12px;
   overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.editor-card.abierto {
+  border-color: var(--club-gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 .editor-card-summary {
   width: 100%;
   border: none;
   text-align: left;
-  min-height: 48px;
-  padding: 0.75rem 0.85rem;
+  min-height: 54px;
+  padding: 0.65rem 0.85rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.65rem;
   cursor: pointer;
-  background: rgba(9, 16, 32, 0.75);
+  background: rgba(9, 16, 32, 0.85);
   color: #fff;
+}
+
+.editor-card.abierto .editor-card-summary {
+  background: rgba(0, 56, 168, 0.35);
 }
 
 .summary-left {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .summary-badge {
   background: var(--club-blue);
   color: var(--club-gold);
+  border: 1px solid rgba(255, 209, 0, 0.55);
   font-weight: 900;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 0.88rem;
+  min-width: 38px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
 }
 
 .summary-name {
   font-weight: 800;
   font-size: 0.98rem;
-  color: #fff;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary-role {
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 .summary-status {
-  font-size: 0.8rem;
-  padding: 3px 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 9px;
   border-radius: 999px;
-  background: #0b1426;
+  line-height: 1.2;
+}
+
+.summary-status.es-titular {
+  background: rgba(21, 128, 61, 0.25);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.55);
+}
+
+.summary-status.es-suplente {
+  background: rgba(255, 209, 0, 0.14);
   color: var(--club-gold);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 209, 0, 0.45);
+}
+
+.summary-chevron {
+  color: var(--club-gold);
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+
+.editor-card.abierto .summary-chevron {
+  transform: rotate(180deg);
 }
 
 .editor-card-body {
   display: none;
-  padding: 0.85rem;
+  padding: 0.9rem;
   border-top: 1px solid var(--border-subtle);
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.75rem;
+  background: #0e182d;
 }
 
 .editor-card.abierto .editor-card-body {
@@ -764,14 +850,14 @@ th {
 
 .field-grid-2 {
   display: grid;
-  grid-template-columns: 82px 1fr;
-  gap: 0.55rem;
+  grid-template-columns: 84px 1fr;
+  gap: 0.6rem;
 }
 
 .field-group {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: 0.3rem;
 }
 
 .field-group label {
@@ -783,17 +869,18 @@ th {
 .editor-card input,
 .editor-card select,
 .editor-card textarea {
-  background: #070d19;
+  background: #060b16;
   border: 1px solid #475569;
   color: #ffffff;
-  padding: 0.58rem 0.68rem;
+  padding: 0.6rem 0.7rem;
   border-radius: 8px;
   font-size: 0.95rem;
   width: 100%;
+  min-height: 42px;
 }
 
 .editor-card textarea {
-  min-height: 70px;
+  min-height: 74px;
   resize: vertical;
   line-height: 1.45;
 }
@@ -806,7 +893,7 @@ th {
 
 .editor-stat-row {
   display: grid;
-  grid-template-columns: 1fr 82px;
+  grid-template-columns: 1fr 84px;
   gap: 0.45rem;
 }
 
@@ -820,14 +907,14 @@ th {
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
 }
 
 .modal-footer {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 0.45rem;
-  margin-top: 0.8rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.85rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--border-subtle);
 }
