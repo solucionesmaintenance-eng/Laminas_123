@@ -1,15 +1,17 @@
 :root {
-  --bg: #070d19;
-  --surface: #0f172a;
-  --surface-2: #1e293b;
-  --border: #334155;
+  --bg: #050a14;
+  --surface: rgba(11, 20, 38, 0.88);
+  --surface-solid: #0b1426;
+  --surface-2: rgba(24, 38, 66, 0.92);
+  --border: rgba(255, 209, 0, 0.25);
+  --border-subtle: rgba(148, 163, 184, 0.28);
   --text: #f8fafc;
   --muted: #cbd5e1;
   --club-blue: #0038a8;
-  --club-blue-dark: #002366;
+  --club-blue-dark: #001f5c;
   --club-gold: #ffd100;
-  --pitch-1: #14532d;
-  --pitch-2: #166534;
+  --pitch-1: rgba(20, 83, 45, 0.88);
+  --pitch-2: rgba(22, 101, 52, 0.88);
   --danger: #dc2626;
 }
 
@@ -21,15 +23,40 @@
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--text);
   min-height: 100vh;
   padding-bottom: 2.5rem;
+  position: relative;
 }
 
-/* HEADER CON ESCUDO DEL CLUB */
+/* =====================================================
+   1. FOTO DE LA CANCHA COMO FONDO INTEGRADO DE LA PÁGINA
+   ===================================================== */
+.stadium-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(5, 11, 26, 0.84) 0%,
+      rgba(7, 16, 36, 0.78) 45%,
+      rgba(5, 10, 20, 0.94) 100%
+    ),
+    url("cancha-fcsb.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+}
+
+/* =====================================================
+   2. HEADER CON ESCUDO INTEGRADO (SIN RECUADROS ROTOS)
+   ===================================================== */
 .topbar {
-  background: linear-gradient(90deg, #06112b 0%, #0d214f 60%, #06112b 100%);
+  background: linear-gradient(90deg, rgba(6, 17, 43, 0.96) 0%, rgba(13, 33, 79, 0.94) 60%, rgba(6, 17, 43, 0.96) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 2px solid var(--club-gold);
   padding: 0.65rem 0.9rem;
   display: flex;
@@ -39,24 +66,38 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
+}
+
+.logo-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 209, 0, 0.18) 0%, rgba(0, 35, 102, 0.65) 100%);
+  border: 1.5px solid rgba(255, 209, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(255, 209, 0, 0.25);
 }
 
 .club-logo {
-  width: 46px;
-  height: 46px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
 }
 
 .badge-club {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: var(--club-gold);
   letter-spacing: 0.06em;
@@ -64,7 +105,7 @@ body {
 }
 
 .topbar h1 {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 800;
   color: #ffffff;
 }
@@ -77,7 +118,7 @@ body {
 .btn-action {
   background: var(--club-blue);
   color: #fff;
-  border: 1px solid rgba(255, 209, 0, 0.5);
+  border: 1px solid rgba(255, 209, 0, 0.55);
   padding: 0.5rem 0.75rem;
   border-radius: 9px;
   font-size: 0.85rem;
@@ -86,8 +127,8 @@ body {
 }
 
 .btn-secondary {
-  background: var(--surface-2);
-  border-color: var(--border);
+  background: rgba(30, 41, 59, 0.9);
+  border-color: var(--border-subtle);
 }
 
 .btn-danger {
@@ -116,8 +157,10 @@ body {
 .tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: rgba(11, 20, 38, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .tab-btn {
@@ -134,7 +177,7 @@ body {
 .tab-btn.active {
   color: var(--club-gold);
   border-bottom-color: var(--club-gold);
-  background: rgba(255, 209, 0, 0.08);
+  background: rgba(255, 209, 0, 0.1);
 }
 
 .container {
@@ -152,21 +195,25 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 0.86rem;
-  color: #f1f5f9;
+  color: #f8fafc;
   margin-bottom: 0.65rem;
   gap: 0.4rem;
+  background: rgba(6, 17, 43, 0.72);
+  padding: 0.45rem 0.65rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
 }
 
 .sys-pill {
-  background: var(--surface-2);
+  background: var(--club-blue-dark);
   border: 1px solid var(--club-gold);
   color: var(--club-gold);
-  padding: 0.24rem 0.6rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 6px;
   font-size: 0.84rem;
 }
 
-/* CANCHA */
+/* CANCHA TÁCTICA */
 .pitch {
   position: relative;
   width: 100%;
@@ -179,23 +226,23 @@ body {
     var(--pitch-2) 10%,
     var(--pitch-2) 20%
   );
-  border: 2px solid rgba(255, 255, 255, 0.75);
+  border: 2px solid rgba(255, 255, 255, 0.8);
   border-radius: 14px;
   overflow: hidden;
   user-select: none;
   touch-action: none;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
 }
 
 .pitch-watermark {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 125px;
-  height: 125px;
+  width: 135px;
+  height: 135px;
   object-fit: contain;
   transform: translate(-50%, -50%);
-  opacity: 0.16;
+  opacity: 0.22;
   pointer-events: none;
 }
 
@@ -205,7 +252,7 @@ body {
   left: 0;
   right: 0;
   height: 2px;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .pitch-circle {
@@ -214,7 +261,7 @@ body {
   left: 50%;
   width: 108px;
   height: 108px;
-  border: 2px solid rgba(255, 255, 255, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.5);
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
@@ -224,13 +271,13 @@ body {
   left: 22%;
   width: 56%;
   height: 15%;
-  border: 2px solid rgba(255, 255, 255, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.5);
 }
 
 .top-box { top: -2px; }
 .bottom-box { bottom: -2px; }
 
-/* FICHAS EN CAMPO MÁS GRANDES Y CON MEJOR CONTRASTE */
+/* FICHAS EN CAMPO */
 .jugador-campo {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -257,7 +304,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
 }
 
 .jugador-campo.gk .chip-circle {
@@ -267,13 +314,13 @@ body {
 
 .jugador-campo.activo .chip-circle {
   border-color: var(--club-gold);
-  box-shadow: 0 0 0 4px rgba(255, 209, 0, 0.6);
+  box-shadow: 0 0 0 4px rgba(255, 209, 0, 0.65);
 }
 
 .chip-name {
   margin-top: 4px;
   background: rgba(6, 17, 43, 0.94);
-  border: 1px solid rgba(255, 209, 0, 0.45);
+  border: 1px solid rgba(255, 209, 0, 0.55);
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 800;
@@ -285,11 +332,13 @@ body {
   text-overflow: ellipsis;
 }
 
-/* BANCA DE SUPLENTES CON LETRA GRANDE Y ALTO CONTRASTE */
+/* BANCA DE SUPLENTES */
 .bench-section {
   margin-top: 1.1rem;
   background: var(--surface);
-  border: 1.5px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 0.85rem;
 }
@@ -321,7 +370,7 @@ body {
 }
 
 .jugador-suplente {
-  background: #1e293b;
+  background: var(--surface-2);
   border: 1.5px solid #64748b;
   color: #ffffff;
   border-radius: 10px;
@@ -356,7 +405,7 @@ body {
 
 .jugador-suplente.seleccionado-cambio {
   border-color: var(--club-gold);
-  background: rgba(255, 209, 0, 0.24);
+  background: rgba(255, 209, 0, 0.25);
   transform: scale(1.03);
 }
 
@@ -369,13 +418,16 @@ body {
   to { box-shadow: 0 0 0 8px rgba(255, 209, 0, 0); }
 }
 
-/* FICHA DETALLE Y TARJETAS */
-.player-card, .info-card, .venue-card {
+/* TARJETAS TRANSLÚCIDAS SOBRE EL FONDO DE LA CANCHA */
+.player-card, .info-card {
   background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1rem;
   margin-top: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 .card-header {
@@ -414,7 +466,7 @@ body {
 .card-desc {
   font-size: 0.92rem;
   line-height: 1.5;
-  color: #e2e8f0;
+  color: #f1f5f9;
   margin-bottom: 0.85rem;
 }
 
@@ -426,6 +478,7 @@ body {
 
 .stat-box {
   background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
   padding: 0.55rem;
   border-radius: 8px;
   text-align: center;
@@ -443,43 +496,6 @@ body {
   color: var(--club-gold);
 }
 
-/* TARJETA SEDE / CANCHA */
-.venue-header {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 0.75rem;
-}
-
-.venue-logo {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-}
-
-.venue-header h3 {
-  font-size: 1rem;
-  color: var(--club-gold);
-}
-
-.venue-header p {
-  font-size: 0.84rem;
-  color: var(--muted);
-}
-
-.venue-photo-wrap {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1.5px solid var(--border);
-}
-
-.venue-photo {
-  width: 100%;
-  max-height: 380px;
-  object-fit: cover;
-  display: block;
-}
-
 /* TEXTOS Y TABLAS */
 .info-card h2 {
   font-size: 1.05rem;
@@ -490,7 +506,7 @@ body {
 .info-card p, .info-card li {
   font-size: 0.92rem;
   line-height: 1.5;
-  color: #e2e8f0;
+  color: #f1f5f9;
   margin-bottom: 0.45rem;
 }
 
@@ -513,7 +529,7 @@ body {
 }
 
 .scenario-item {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
   padding-top: 0.6rem;
   margin-top: 0.6rem;
 }
@@ -534,7 +550,7 @@ table {
 th, td {
   text-align: left;
   padding: 0.6rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 th {
@@ -543,7 +559,7 @@ th {
 }
 
 /* ==================================================
-   MODAL EDITOR DE NÓMINA — DISEÑO ACORDEÓN PARA MÓVIL
+   MODAL EDITOR DE NÓMINA EN ACORDEÓN
    ================================================== */
 .modal {
   position: fixed;
@@ -559,7 +575,7 @@ th {
 .modal.hidden { display: none; }
 
 .modal-content {
-  background: var(--surface);
+  background: var(--surface-solid);
   border: 1.5px solid var(--club-gold);
   border-radius: 14px;
   width: 100%;
@@ -583,8 +599,8 @@ th {
 }
 
 .modal-logo {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
 }
 
@@ -595,7 +611,7 @@ th {
 
 .btn-close {
   background: var(--surface-2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-subtle);
   color: #fff;
   width: 36px;
   height: 36px;
@@ -620,8 +636,8 @@ th {
 }
 
 .editor-card {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: #16223b;
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -632,7 +648,7 @@ th {
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(9, 16, 32, 0.7);
 }
 
 .summary-left {
@@ -660,7 +676,7 @@ th {
   font-size: 0.8rem;
   padding: 3px 8px;
   border-radius: 999px;
-  background: #0f172a;
+  background: #0b1426;
   color: var(--club-gold);
   border: 1px solid var(--border);
 }
@@ -668,7 +684,7 @@ th {
 .editor-card-body {
   display: none;
   padding: 0.85rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
   flex-direction: column;
   gap: 0.7rem;
 }
@@ -698,7 +714,7 @@ th {
 .editor-card input,
 .editor-card select,
 .editor-card textarea {
-  background: #0b1120;
+  background: #070d19;
   border: 1px solid #475569;
   color: #ffffff;
   padding: 0.58rem 0.68rem;
@@ -743,5 +759,5 @@ th {
   gap: 0.45rem;
   margin-top: 0.8rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
 }
