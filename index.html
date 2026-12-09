@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="logo-fcsb.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#06112b" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Fondo ambiental con la foto de la cancha real -->
@@ -16,7 +16,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="logo-ring">
-        <img src="logo-fcsb.png" alt="Escudo FC San Bernardo" class="club-logo" />
+        <img src="logo-fcsb.png" alt="Escudo FC San Bernardo" width="44" height="44" class="club-logo" />
       </div>
       <div class="brand-text">
         <span class="badge-club">FC SAN BERNARDO</span>
@@ -24,59 +24,62 @@
       </div>
     </div>
     <div class="header-actions">
-      <button id="btn-editar-nomina" class="btn-action" title="Editar jugadores, dorsales y estadísticas">✏️ Nómina</button>
-      <button id="btn-reset-campo" class="btn-action btn-secondary" title="Restaurar posiciones 1-2-1-2">↺ Reset</button>
+      <button type="button" id="btn-modo-dia" class="btn-action btn-secondary" aria-pressed="false" title="Aumentar contraste para lectura bajo luz solar">☀ Día</button>
+      <button type="button" id="btn-editar-nomina" class="btn-action" title="Editar jugadores, dorsales y estadísticas">✏️ Nómina</button>
+      <button type="button" id="btn-reset-campo" class="btn-action btn-secondary" title="Restaurar posiciones 1-2-1-2">↺ Reset</button>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="campo">🗺 Campo</button>
-    <button class="tab-btn" data-tab="estrategia">🧠 Estrategia</button>
-    <button class="tab-btn" data-tab="tactica">⚙️ Táctica</button>
-    <button class="tab-btn" data-tab="contra">⚡ Contra</button>
+  <nav class="tabs" role="tablist" aria-label="Secciones tácticas">
+    <button type="button" role="tab" aria-selected="true" aria-controls="tab-campo" id="btn-tab-campo" class="tab-btn active" data-tab="campo">🗺 Campo</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-estrategia" id="btn-tab-estrategia" class="tab-btn" data-tab="estrategia">🧠 Estrategia</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-tactica" id="btn-tab-tactica" class="tab-btn" data-tab="tactica">⚙️ Táctica</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-contra" id="btn-tab-contra" class="tab-btn" data-tab="contra">⚡ Contra</button>
   </nav>
 
   <main class="container">
     <!-- TAB 1: CAMPO -->
-    <section id="tab-campo" class="tab-panel active">
+    <section id="tab-campo" role="tabpanel" aria-labelledby="btn-tab-campo" class="tab-panel active">
       <div class="toolbar-info">
         <span class="sys-pill">Sistema <strong>1 · 2 · 1 · 2</strong></span>
-        <span id="estado-modo">Arrastra en cancha · Toca suplente + titular para cambiar</span>
+        <span id="estado-modo" aria-live="polite">Arrastra en cancha · Toca suplente + titular para cambiar</span>
       </div>
 
-      <div id="campo-tactico" class="pitch">
-        <img src="logo-fcsb.png" alt="" class="pitch-watermark" aria-hidden="true" />
+      <div id="campo-tactico" class="pitch" aria-label="Cancha táctica de Fútbol 7">
+        <img src="logo-fcsb.png" alt="" width="135" height="135" class="pitch-watermark" aria-hidden="true" />
         <div class="pitch-line center-line"></div>
         <div class="pitch-circle"></div>
         <div class="pitch-box top-box"></div>
         <div class="pitch-box bottom-box"></div>
       </div>
 
-      <div class="bench-section">
-        <div class="bench-header">
-          <h3>🔄 BANCA DE SUPLENTES</h3>
-          <span>Toca un suplente y luego al titular que sale</span>
-        </div>
-        <div id="lista-suplentes" class="bench-grid"></div>
-      </div>
-
-      <!-- Ficha técnica del jugador seleccionado -->
-      <div id="ficha-jugador" class="player-card">
-        <div class="card-header">
-          <div class="card-number" id="ficha-dorsal">1</div>
-          <div class="card-title-wrap">
-            <h2 id="ficha-nombre">Frayban</h2>
-            <p id="ficha-rol" class="card-role">🧤 Portero</p>
+      <div class="campo-sidebar">
+        <div class="bench-section">
+          <div class="bench-header">
+            <h2>🔄 BANCA DE SUPLENTES</h2>
+            <span>Toca un suplente y luego al titular que sale</span>
           </div>
-          <button id="btn-editar-ficha-actual" class="btn-mini">✏️ Editar</button>
+          <div id="lista-suplentes" class="bench-grid"></div>
         </div>
-        <p id="ficha-desc" class="card-desc"></p>
-        <div id="ficha-stats" class="stats-grid"></div>
+
+        <!-- Ficha técnica del jugador seleccionado -->
+        <article id="ficha-jugador" class="player-card" aria-label="Ficha técnica del jugador">
+          <div class="card-header">
+            <div class="card-number" id="ficha-dorsal">1</div>
+            <div class="card-title-wrap">
+              <strong id="ficha-nombre" class="player-title-name">Frayban</strong>
+              <p id="ficha-rol" class="card-role">🧤 Portero</p>
+            </div>
+            <button type="button" id="btn-editar-ficha-actual" class="btn-mini">✏️ Editar</button>
+          </div>
+          <p id="ficha-desc" class="card-desc"></p>
+          <div id="ficha-stats" class="stats-grid"></div>
+        </article>
       </div>
     </section>
 
     <!-- TAB 2: ESTRATEGIA -->
-    <section id="tab-estrategia" class="tab-panel">
+    <section id="tab-estrategia" role="tabpanel" aria-labelledby="btn-tab-estrategia" class="tab-panel">
       <div class="info-card">
         <h2>🧠 Sistema 1–2–1–2</h2>
         <p><strong>Esquema:</strong> Portero, 2 centrales de cierre, 1 pivote organizador, 2 laterales de ida y vuelta y 1 delantero referencia.</p>
@@ -107,7 +110,7 @@
     </section>
 
     <!-- TAB 3: TÁCTICA -->
-    <section id="tab-tactica" class="tab-panel">
+    <section id="tab-tactica" role="tabpanel" aria-labelledby="btn-tab-tactica" class="tab-panel">
       <div class="info-card">
         <h2>📌 Escenarios de Partido</h2>
         <div class="scenario-item">
@@ -132,7 +135,7 @@
     </section>
 
     <!-- TAB 4: CONTRA -->
-    <section id="tab-contra" class="tab-panel">
+    <section id="tab-contra" role="tabpanel" aria-labelledby="btn-tab-contra" class="tab-panel">
       <div class="info-card">
         <h2>⚡ Transición Defensa → Ataque</h2>
         <p><strong>Tipo A (Por Banda — 4 a 6 seg):</strong> Recuperación en eje → descarga al pivote → lanzamiento al lateral en carrera → centro al #10.</p>
@@ -159,27 +162,27 @@
   </main>
 
   <!-- MODAL EDITOR DE NÓMINA EN ACORDEÓN PARA MÓVIL -->
-  <div id="modal-nomina" class="modal hidden" role="dialog" aria-modal="true">
+  <div id="modal-nomina" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-nomina">
     <div class="modal-content">
       <div class="modal-header">
         <div class="modal-title-group">
-          <img src="logo-fcsb.png" alt="Escudo FC San Bernardo" class="modal-logo" />
-          <h2>Editor de Nómina</h2>
+          <img src="logo-fcsb.png" alt="Escudo FC San Bernardo" width="34" height="34" class="modal-logo" />
+          <h2 id="titulo-modal-nomina">Editor de Nómina</h2>
         </div>
-        <button id="btn-cerrar-modal" class="btn-close" aria-label="Cerrar">✕</button>
+        <button type="button" id="btn-cerrar-modal" class="btn-close" aria-label="Cerrar editor">✕</button>
       </div>
       <p class="modal-subtitle">Toca un jugador para abrir su ficha completa y editar sin textos cortados.</p>
 
       <div id="editor-lista-jugadores" class="editor-list"></div>
 
       <div class="modal-footer">
-        <button id="btn-agregar-jugador" class="btn-action">+ Nuevo</button>
-        <button id="btn-restaurar-fabrica" class="btn-action btn-danger">Restaurar</button>
-        <button id="btn-guardar-nomina" class="btn-action btn-primary">💾 Guardar</button>
+        <button type="button" id="btn-agregar-jugador" class="btn-action">+ Nuevo</button>
+        <button type="button" id="btn-restaurar-fabrica" class="btn-action btn-danger">Restaurar</button>
+        <button type="button" id="btn-guardar-nomina" class="btn-action btn-primary">💾 Guardar</button>
       </div>
     </div>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

@@ -96,6 +96,14 @@ let jugadorArrastradoObj = null;
 let inicioX = 0, inicioY = 0;
 let seMovio = false;
 
+function escaparHTML(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function cargarPlantilla() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -114,20 +122,34 @@ function guardarPlantilla() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  inicializarModoDia();
   inicializarTabs();
   inicializarEventosCampo();
   inicializarModalEditor();
   renderizarTodo();
 });
 
+function inicializarModoDia() {
+  const btnDia = document.getElementById('btn-modo-dia');
+  if (!btnDia) return;
+  btnDia.addEventListener('click', () => {
+    const activo = document.body.classList.toggle('modo-dia');
+    btnDia.setAttribute('aria-pressed', activo ? 'true' : 'false');
+  });
+}
+
 function inicializarTabs() {
   const btns = document.querySelectorAll('.tab-btn');
   const panels = document.querySelectorAll('.tab-panel');
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
-      btns.forEach(b => b.classList.remove('active'));
+      btns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       panels.forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
     });
   });
@@ -149,12 +171,27 @@ function renderizarCampo() {
     const el = document.createElement('div');
     el.className = `jugador-campo ${j.esPortero ? 'gk' : ''} ${j.id === jugadorActivoId ? 'activo' : ''}`;
     el.dataset.id = j.id;
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', `Titular #${j.numero} ${j.nombre}, ${j.rol}`);
     el.style.left = `${j.x}%`;
     el.style.top = `${j.y}%`;
     el.innerHTML = `
-      <div class="chip-circle">${j.numero}</div>
-      <span class="chip-name">${j.nombre}</span>
+      <div class="chip-circle">${escaparHTML(j.numero)}</div>
+      <span class="chip-name">${escaparHTML(j.nombre)}</span>
     `;
+
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (suplenteCambioId) {
+          ejecutarSustitucion(j.id, suplenteCambioId);
+        } else {
+          renderizarFicha(j.id);
+        }
+      }
+    });
+
     campo.appendChild(el);
   });
 }
@@ -165,11 +202,13 @@ function renderizarSuplentes() {
 
   const suplentes = plantilla.filter(j => !j.titular);
   suplentes.forEach(j => {
+    const seleccionado = suplenteCambioId === j.id;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `jugador-suplente ${suplenteCambioId === j.id ? 'seleccionado-cambio' : ''}`;
+    btn.className = `jugador-suplente ${seleccionado ? 'seleccionado-cambio' : ''}`;
     btn.dataset.id = j.id;
-    btn.innerHTML = `<span class="sub-num">#${j.numero}</span> <span class="sub-name">${j.nombre}</span>`;
+    btn.setAttribute('aria-pressed', seleccionado ? 'true' : 'false');
+    btn.innerHTML = `<span class="sub-num">#${escaparHTML(j.numero)}</span> <span class="sub-name">${escaparHTML(j.nombre)}</span>`;
 
     btn.addEventListener('click', () => {
       jugadorActivoId = j.id;
@@ -214,8 +253,8 @@ function renderizarFicha(id) {
   const statsEl = document.getElementById('ficha-stats');
   statsEl.innerHTML = (j.stats || []).map(s => `
     <div class="stat-box">
-      <span class="stat-label">${s.k}</span>
-      <span class="stat-val">${s.v}</span>
+      <span class="stat-label">${escaparHTML(s.k)}</span>
+      <span class="stat-val">${escaparHTML(s.v)}</span>
     </div>
   `).join('');
 
@@ -230,10 +269,10 @@ function renderizarTablaResumen() {
   const titulares = plantilla.filter(j => j.titular);
   tbody.innerHTML = titulares.map(j => `
     <tr>
-      <td><strong>#${j.numero} ${j.nombre}</strong></td>
-      <td>${j.rol}</td>
-      <td>${j.rolDef || '-'}</td>
-      <td>${j.rolOf || '-'}</td>
+      <td><strong>#${escaparHTML(j.numero)} ${escaparHTML(j.nombre)}</strong></td>
+      <td>${escaparHTML(j.rol)}</td>
+      <td>${escaparHTML(j.rolDef || '-')}</td>
+      <td>${escaparHTML(j.rolOf || '-')}</td>
     </tr>
   `).join('');
 }
@@ -362,6 +401,12 @@ function inicializarModalEditor() {
 
   btnCerrar.addEventListener('click', () => modal.classList.add('hidden'));
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      modal.classList.add('hidden');
+    }
+  });
+
   btnAgregar.addEventListener('click', () => {
     const nuevoId = 'p_' + Date.now();
     plantilla.push({
@@ -433,40 +478,41 @@ function construirFormularioNomina(abrirId) {
   lista.innerHTML = '';
 
   plantilla.forEach(j => {
+    const estaAbierto = j.id === abrirId;
     const card = document.createElement('div');
-    card.className = `editor-card ${j.id === abrirId ? 'abierto' : ''}`;
+    card.className = `editor-card ${estaAbierto ? 'abierto' : ''}`;
     card.dataset.id = j.id;
 
     const statsHTML = (j.stats || []).map(s => `
       <div class="editor-stat-row">
-        <input type="text" class="st-k" value="${s.k}" placeholder="Atributo (ej. Pase)" />
-        <input type="number" class="st-v" value="${s.v}" min="1" max="99" />
+        <input type="text" class="st-k" value="${escaparHTML(s.k)}" placeholder="Atributo (ej. Pase)" aria-label="Nombre de estadística" />
+        <input type="number" class="st-v" value="${escaparHTML(s.v)}" min="1" max="99" aria-label="Valor de estadística" />
       </div>
     `).join('');
 
     card.innerHTML = `
-      <div class="editor-card-summary">
-        <div class="summary-left">
-          <span class="summary-badge">#${j.numero}</span>
-          <span class="summary-name">${j.nombre}</span>
-        </div>
+      <button type="button" class="editor-card-summary" aria-expanded="${estaAbierto ? 'true' : 'false'}">
+        <span class="summary-left">
+          <span class="summary-badge">#${escaparHTML(j.numero)}</span>
+          <span class="summary-name">${escaparHTML(j.nombre)}</span>
+        </span>
         <span class="summary-status">${j.titular ? 'Titular' : 'Suplente'} ▾</span>
-      </div>
+      </button>
       <div class="editor-card-body">
         <div class="field-grid-2">
           <div class="field-group">
             <label>Dorsal</label>
-            <input type="number" class="inp-num" value="${j.numero}" min="1" max="99" />
+            <input type="number" class="inp-num" value="${escaparHTML(j.numero)}" min="1" max="99" />
           </div>
           <div class="field-group">
             <label>Nombre</label>
-            <input type="text" class="inp-nombre" value="${j.nombre}" />
+            <input type="text" class="inp-nombre" value="${escaparHTML(j.nombre)}" />
           </div>
         </div>
 
         <div class="field-group">
           <label>Posición / Rol Táctico</label>
-          <input type="text" class="inp-rol" value="${j.rol}" />
+          <input type="text" class="inp-rol" value="${escaparHTML(j.rol)}" />
         </div>
 
         <div class="field-group">
@@ -479,7 +525,7 @@ function construirFormularioNomina(abrirId) {
 
         <div class="field-group">
           <label>Indicaciones Tácticas</label>
-          <textarea class="inp-desc">${j.desc}</textarea>
+          <textarea class="inp-desc">${escaparHTML(j.desc)}</textarea>
         </div>
 
         <div class="field-group">
@@ -491,10 +537,18 @@ function construirFormularioNomina(abrirId) {
       </div>
     `;
 
-    card.querySelector('.editor-card-summary').addEventListener('click', () => {
+    const summaryBtn = card.querySelector('.editor-card-summary');
+    summaryBtn.addEventListener('click', () => {
       const estabaAbierto = card.classList.contains('abierto');
-      document.querySelectorAll('.editor-card').forEach(c => c.classList.remove('abierto'));
-      if (!estabaAbierto) card.classList.add('abierto');
+      document.querySelectorAll('.editor-card').forEach(c => {
+        c.classList.remove('abierto');
+        const btn = c.querySelector('.editor-card-summary');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+      if (!estabaAbierto) {
+        card.classList.add('abierto');
+        summaryBtn.setAttribute('aria-expanded', 'true');
+      }
     });
 
     card.querySelector('.btn-delete-player').addEventListener('click', () => {
